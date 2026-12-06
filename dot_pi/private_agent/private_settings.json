@@ -1,22 +1,24 @@
 {
-  "lastChangelogVersion": "1.5.0",
+  "collapseChangelog": true,
+  "quietStartup": true,
+  "lastChangelogVersion": "1.6.1",
   "theme": "dark",
-  "defaultProvider": "commandcode",
-  "defaultModel": "deepseek/deepseek-v4.1-flash-fast",
+  "defaultProvider": "mistral",
+  "defaultModel": "deepseek-v4-1-flash-1017",
   "defaultThinkingLevel": "max",
   "modelThinkingLevels": {
-    "commandcode/deepseek/deepseek-v4.1-flash-fast": "max"
+    "mistral/deepseek-v4-1-flash-1017": "max"
   },
   "subagents": {
-    "defaultModel": "commandcode/deepseek/deepseek-v4.1-flash"
+    "defaultModel": "mistral/deepseek-v4-1-flash-1017"
   },
   "packages": [
     "npm:pi-subagents",
     "npm:pi-web-access",
-    "npm:pi-commandcode-provider",
     "npm:pi-token-speed",
     "npm:pi-mcp-adapter",
-    "npm:@juicesharp/rpiv-ask-user-question"
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@plannotator/pi-extension"
   ],
   "tuiMode": "fullscreen",
   "fullscreenExitOutput": "transcript",
@@ -30,7 +32,6 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.84.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.46.0",
-    "{\"source\":\"npm:pi-commandcode-provider\",\"scope\":\"user\"}": "0.7.11",
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.0"
   }
 }
