@@ -470,8 +470,8 @@
   "github.copilot.selectedCompletionModel": "",
   "github.copilot.enable": {
     "*": false,
-    "plaintext": true,
-    "markdown": true,
+    "plaintext": false,
+    "markdown": false,
     "scminput": false,
     "lua": true,
     "typescript": false
