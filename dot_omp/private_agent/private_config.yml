@@ -1,6 +1,6 @@
 modelRoles:
-  slow: commandcode/deepseek/deepseek-v4.1-flash
-  default: commandcode/deepseek/deepseek-v4.1-flash-fast:max
+  slow: mistral/deepseek-v4-1-flash-1017
+  default: mistral/deepseek-v4-1-flash-1017:max
 setupVersion: 3
 symbolPreset: nerd
 statusLine:
