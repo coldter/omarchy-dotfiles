@@ -9,82 +9,6 @@
   name: "@deepseek-ai/dsh-llm-pi-ai"
   config:
     providers:
-      # Command Code is not in pi-ai's installed catalog, so this route must
-      # name its protocol, endpoint, and models itself.
-      commandcode:
-        displayName: Command Code
-        apiKeyEnv: COMMANDCODE_API_KEY
-        api: openai-responses
-        baseURL: https://api.commandcode.ai/provider/v1
-        # DeepSeek behind Command Code: system prompts only (no developer
-        # role), no 24h prompt-cache retention, no strict tool schemas.
-        compat:
-          supportsDeveloperRole: false
-          supportsLongCacheRetention: false
-          supportsStrictMode: false
-          supportsMaxOutputTokens: true
-        models:
-          - id: deepseek/deepseek-v4.1-flash-fast
-            name: DeepSeek V4.1 Flash Fast
-            contextWindow: 1000000
-            maxTokens: 65536
-            input: [ text, image ]
-            # Only the levels the endpoint accepts. "off" is deliberately
-            # absent: DeepSeek cannot disable reasoning, and dsh offers only
-            # the levels the map declares.
-            reasoningEfforts:
-              low: low
-              high: high
-              max: max
-          - id: deepseek/deepseek-v4.1-flash
-            name: DeepSeek V4.1 Flash
-            contextWindow: 1000000
-            maxTokens: 65536
-            input: [ text, image ]
-            reasoningEfforts:
-              low: low
-              high: high
-              max: max
-      # GLM-5.3 from Command Code only speaks chat/completions: the responses
-      # endpoint rejects the flash model by name, and 5.3 refuses pi-ai's
-      # untyped input items ("input item is missing type"), which DeepSeek on
-      # the route above tolerates. dsh fixes the wire protocol per route, so
-      # both GLM models get their own route over the same endpoint and key.
-      # Verified live: streaming, stream_options.include_usage, function
-      # calls, image parts, and reasoning_effort low through max (off and
-      # minimal are refused — reasoning cannot be disabled).
-      commandcode-chat:
-        displayName: Command Code (chat)
-        apiKeyEnv: COMMANDCODE_API_KEY
-        api: openai-completions
-        baseURL: https://api.commandcode.ai/provider/v1
-        compat:
-          supportsDeveloperRole: false
-          supportsReasoningEffort: true
-          maxTokensField: max_tokens
-        models:
-          - id: zai-org/GLM-5.3
-            name: GLM-5.3
-            contextWindow: 1000000
-            maxTokens: 131072
-            input: [ text, image ]
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-              xhigh: xhigh
-              max: max
-          - id: z-ai/glm-5.3-flash
-            name: GLM-5.3-Flash
-            contextWindow: 1048576
-            maxTokens: 131072
-            input: [ text, image ]
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-              xhigh: xhigh
-              max: max
       # Mistral is an installed pi-ai catalog route, so the native
       # mistral-conversations protocol and endpoint are inherited. The catalog
       # is stale, so every model below is spelled out explicitly with the
@@ -183,14 +107,14 @@
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
     provider: mistral
-    model: zai-glm-5-3
+    model: deepseek-v4-1-flash-1017
     reasoningEffort: max
 - id: agent-preset-registry
   name: "@deepseek-ai/dsh-agent-preset-registry"
   config:
     default: standard
     selectedDefault: ptc
-# Keep only Command Code and Mistral: disable the built-in DeepSeek route.
+# Keep only Mistral: disable the built-in DeepSeek route.
 - id: llm-deepseek
   name: "@deepseek-ai/dsh-llm-deepseek-api-key"
   disabled: true
