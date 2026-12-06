@@ -1,6 +1,8 @@
 [tools]
-bun = "1.4.4"
+bun = "1.4.5"
 chezmoi = "latest"
+"http:kiro-cli" = { version = "3.8.2", platforms_linux_x64_url = "https://prod.download.cli.kiro.dev/stable/{{version}}/kirocli-x86_64-linux.tar.gz", platforms_linux_arm64_url = "https://prod.download.cli.kiro.dev/stable/{{version}}/kirocli-aarch64-linux.tar.gz", version_list_url = "https://prod.download.cli.kiro.dev/stable/latest/manifest.json", version_json_path = ".version" }
+node = "26.14.0"
 # OpenCode: stable (`opencode`) + beta (`opencode2`) side by side.
 # Stable is listed first so it wins `opencode` on PATH; beta is invoked
 # explicitly via the opencode-beta/ocb shell aliases in [shell_alias] below.
@@ -9,6 +11,7 @@ chezmoi = "latest"
   { version = "beta", allow_builds = ["@opencode/cli"], allow_low_downloads = true },
 ]
 pnpm = "latest"
+"pypi:mistral-vibe" = "latest"
 usage = "latest"
 
 [settings.upgrade]
