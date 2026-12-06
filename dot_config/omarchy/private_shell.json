@@ -1,5 +1,6 @@
 {
   "bar": {
+    "background": "none",
     "layout": {
       "center": [
         {
@@ -88,8 +89,7 @@
       ],
       "tray": []
     },
-    "position": "top",
-    "transparent": true
+    "position": "top"
   },
   "dock": {
     "pinned": [
@@ -98,7 +98,7 @@
       "X",
       "YouTube"
     ],
-    "visibility": "hidden"
+    "visibility": "off"
   },
   "idle": {
     "lock": 300,
