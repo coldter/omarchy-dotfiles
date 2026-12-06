@@ -74,6 +74,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -82,18 +85,20 @@
         {
           "id": "omarchy.power"
         }
-      ]
+      ],
+      "tray": []
     },
     "position": "top",
     "transparent": true
   },
   "dock": {
     "pinned": [
-      "org.gnome.Nautilus",
+      "folio",
       "omacalc",
       "X",
       "YouTube"
-    ]
+    ],
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
