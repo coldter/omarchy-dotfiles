@@ -80,7 +80,8 @@ Name decoding: source `private_shell.json` → target `shell.json` (`private_` =
 | `MM` on `.pi/agent/settings.json` / `mcp-adapter.json` | pi owns these — adopt live (`re-add`) when pi wrote real settings; a lone `lastChangelogVersion` bump after a fresh pull → `apply` (source wins); README §4.6 |
 | `MM` on `.omp/agent/config.yml` / `.omp/plugins/*` | omp owns these — adopt live (`re-add ~/.omp`); `node_modules`/`bun.lock` stay untracked, rebuilt by `bun install`; README §4.8 |
 | `MM` on `.config/Code/User/settings.json` | VS Code UI writes it — adopt live (`re-add`), commit `vscode:` |
-| `MM` on `.config/herdr-app/settings.json` | herdr writes it — adopt live (`re-add`), commit `herdr:` |
+| `MM` is only VS Code `workbench.colorTheme` plus the `omarchy-system` pi palette | omarchy's theme switcher rewrites both on every theme change; the committed pair is deliberate (commit `231988c` reverted a sync that adopted it) — `apply --force`, never `re-add`, and expect the drift to return |
+| `MM` on `.config/herdr-app/{settings.json,keys.json}` | herdr writes both — adopt live (`re-add`), commit `herdr:`. A `keys.json.bak.<epoch>` beside it means herdr migrated the keymap on upgrade (0.9.5: `tab.select`→`space.select`, `alt-esc`→`alt-escape`, `args` folded away, non-default binds dropped) — adopt the rewritten file, never re-apply the pre-migration one |
 | `MM` on `.dsh/profiles/*/cordis.patch.yml` | dsh rewrites it (and `cordis.yml`) when its default model changes — mtime + newest dsh session's `model` field settle the direction; adopt live (`re-add`), commit `dsh:` |
 | `MM` on `hyprland.lua` / `openwhispr-binds.lua` | OpenWhispr's binds writer adds one blank line per rewrite — adopt live (`re-add`), commit `hypr:`. Header/load-line change → re-derive from the app (README §4.7); never `re-add` a stale header |
 | `MM` on a **directory** (e.g. `.pi/agent`, `.omp/agent`), mode-only diff | dir mode comes from the source dir **name** (`private_agent`); `chmod` is ignored and `re-add` ignores non-file entries — rename the source dir |
@@ -131,7 +132,9 @@ Notes:
 - Never pipe `apply --verbose` into `head` — SIGPIPE kills chezmoi mid-run. Redirect to a `mktemp` log, check `exit:$?`, then read it. Same for `--dry-run`.
 - A leftover `MM` may need a per-file `apply --force` pass.
 - Templates: `chezmoi cat <target>` to verify; `monitors.lua.tmpl` blocks go above `{{ else }}`.
-- Hyprland: `hyprctl configerrors` must print nothing.
+- Hyprland: `hyprctl configerrors` must print nothing. Inside the agent runtime `hyprctl`
+  fails on the bundled `libstdc++`/`libgcc_s` in `LD_LIBRARY_PATH` — run
+  `env -u LD_LIBRARY_PATH hyprctl configerrors`.
 
 ## 6. Push Path (only when source changed via `re-add`/`edit`)
 
