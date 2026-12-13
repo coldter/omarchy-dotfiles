@@ -11,7 +11,7 @@ identical. The answer is normalized to lowercase so prompts stay forgiving.
 Keep defaults in sync with README.md §5. */ -}}
 
 {{- $machine := promptStringOnce . "machine" "Machine profile label (e.g. desktop, laptop, studio)" "desktop" | lower -}}
-{{- $themeName := promptStringOnce . "themeName" "Omarchy theme to apply on setup" "matte-black" -}}
+{{- $themeName := promptStringOnce . "themeName" "Omarchy theme to apply on setup" "t3-code-default" -}}
 
 [data]
     machine = {{ $machine | quote }}
