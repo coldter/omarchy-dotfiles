@@ -1,12 +1,15 @@
 {
-  "zoom": 1,
+  "zoom": 0.8999999761581421,
   "sounds": {
     "enabled": true
   },
+  "font_size": 13.0,
   "font_ligatures": false,
-  "minimum_contrast": 1,
-  "theme": "matte-black",
+  "terminal_line_height": 1.0,
+  "terminal_cell_width": 1.0,
+  "terminal_scroll_speed": 1.0,
+  "telemetry": false,
   "pane_scrollbars": false,
-  "font_size": 13,
-  "telemetry": false
+  "minimum_contrast": 1.0,
+  "theme": "matte-black"
 }
