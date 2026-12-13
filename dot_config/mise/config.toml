@@ -10,8 +10,8 @@ node = "26.14.0"
   { version = "latest", allow_builds = ["@opencode/cli"], allow_low_downloads = true },
   { version = "beta", allow_builds = ["@opencode/cli"], allow_low_downloads = true },
 ]
-"pipx:mistral-vibe" = "latest"
 pnpm = "latest"
+"pypi:mistral-vibe" = "latest"
 usage = "latest"
 
 [settings.upgrade]
